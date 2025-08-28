@@ -48,7 +48,7 @@ Route::group(['prefix' => 'auth'], function () {
 });
 
 // المسارات الخاصة بالطلاب
-Route::middleware(['auth:sanctum'])->prefix('student')->group(function () {
+Route::middleware(['auth:sanctum','role:student'])->prefix('student')->group(function () {
     Route::get('/profile', [StudentProfileController::class, 'show']);
     Route::put('/profile', [StudentProfileController::class, 'update']);
     Route::post('/logout', [StudentAuthController::class, 'logout']);
